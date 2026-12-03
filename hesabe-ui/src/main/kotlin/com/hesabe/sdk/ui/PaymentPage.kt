@@ -20,6 +20,8 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewFeature
 import com.hesabe.sdk.HesabeError
 import com.hesabe.sdk.ReturnURLs
 import java.io.ByteArrayInputStream
@@ -109,6 +111,12 @@ internal class PaymentPage(
         settings.allowFileAccess = false
         settings.allowContentAccess = false
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+        // Probe, not part of the SDK: Google's recipe for Google Pay in an Android web
+        // view. With it, Google Pay on Hesabe's hosted page opens Google Play services'
+        // own sheet. No payment has been made this way.
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.PAYMENT_REQUEST)) {
+            WebSettingsCompat.setPaymentRequestEnabled(settings, true)
+        }
         // The user agent is left alone. Hesabe serves the card form to an Android web
         // view, which its `wv` token names, and answers HTTP 403 to a browser's user
         // agent (sandbox, December 2026).

@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Probe, not part of the SDK: Google's recipe, so the web view can find Google Pay. -->
+    <queries>
+        <intent><action android:name="org.chromium.intent.action.PAY" /></intent>
+        <intent><action android:name="org.chromium.intent.action.IS_READY_TO_PAY" /></intent>
+        <intent><action android:name="org.chromium.intent.action.UPDATE_PAYMENT_DETAILS" /></intent>
+    </queries>
+
     <application>
         <!--
             The checkout sheet. Not exported: only the app it is built into can start it.
